@@ -1,0 +1,13 @@
+#version 450
+
+// Initial compute shader contract. The first GPU-dispatch milestone will
+// compile this shader to SPIR-V and dispatch it against a storage buffer.
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set = 0, binding = 0, std430) buffer Data {
+    uint values[];
+} dataBuffer;
+
+void main() {
+    uint index = gl_GlobalInvocationID.x;
+    dataBuffer.values[index] = dataBuffer.values[index] + 1u;
+}
