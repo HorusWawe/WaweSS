@@ -1,10 +1,8 @@
 #pragma once
 
-#define VK_NO_PROTOTYPES 0
 #include <vulkan/vulkan.h>
 
-#include <string>
-#include <vector>
+#include <cstdint>
 
 namespace wawe {
 class VulkanContext {
@@ -19,12 +17,6 @@ public:
     void printDeviceInfo() const;
 
 private:
-    struct Candidate {
-        VkPhysicalDevice device = VK_NULL_HANDLE;
-        VkPhysicalDeviceProperties properties{};
-        std::uint32_t queueFamily = 0;
-    };
-
     VkInstance instance_ = VK_NULL_HANDLE;
     VkPhysicalDevice physicalDevice_ = VK_NULL_HANDLE;
     VkDevice device_ = VK_NULL_HANDLE;
